@@ -14,7 +14,7 @@ Sources assemble as before; the changes only remove limits and messages.
 | M5  | `.if defined( ... )` in a macro: if a macro parameter puts a number or anything other than a name into the parentheses, the result is false instead of a syntax error |
 | M6  | Variable `TYPEOF` - type of the `defined( @n )` argument in a macro; for numbers `DATAOF` - the value |
 | M7  | A name in a string (`.message`, `.warning`, `.error` ...) is replaced by the text of its value; formats `.hex8/16/32`, `.bin8/16/32`, `0` at the end - leading zeros; an undeclared name gives `error: Undefined symbol: name` |
-| M8  | A variable name in code with a prefix or suffix joined by a dot is replaced by the text of its value: `r.num` -> `r30`, `num.hex8` -> `0x1E` |
+| M8  | A variable name in code with a prefix or suffix joined by a dot is replaced by the text of its value: `r.num` -> `r30`, `num.hex8` -> `0x1E`; the name after the dot may contain `@` and macro parameters (`r.@b`, `r.@0`) |
 | M9  | **WARNING: .cseg .db misalignment - padding zero byte** - not printed, not counted |
 | M10 | `.message`, `.warning` and `.error` are printed in the second pass |
 | M11 | `.error` stops the assembly; in the first pass nothing after an executed `.error` is parsed, so the lines after it give no errors |
@@ -22,6 +22,7 @@ Sources assemble as before; the changes only remove limits and messages.
 | M13 | `.include`: limit **256** levels (was 16), circular include is an error with file, line and the include chain, `Including file` is printed once |
 | M14 | (fix) Several parameters joined in a macro call argument (`@0@1`): the original avrasm expands only the first one, 2.2.8m2 expands all of them; a parameter that is not passed becomes `?` with `warning: macro parameter @N not passed` |
 | M15 | (fix) Any error stops the assembly right after its output (with the `called here` / `included from here` chains); the original goes on and stops only after 100 errors |
+| M16 | Empty macro parameters: an empty parameter may be the last and the only one (`aa`, `aa ,`, `ab 1,`); a parameter that is not passed is substituted as empty without a message |
 
 ```
 	.macro	can
@@ -70,9 +71,10 @@ applying patches:
 	M13 applied
 	M14 applied
 	M15 applied
+	M16 applied
 
 original saved as r_avrasm2.exe
-AVR macro assembler 2.2.8m2 (by digi_cs Dec 12 2026) build 10 [1111111111111111]
+AVR macro assembler 2.2.8m2 (by digi_cs Dec 13 2026) build 13 [11111111111111111]
 
 press Enter
 ```
