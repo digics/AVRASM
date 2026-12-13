@@ -87,24 +87,10 @@ changes nothing:
 patch_m2: not AVR Assembler 2.2.8 build 80 (SHA1 <hash>), nothing changed
 ```
 
-`patch_m2.exe` checks SHA1 of the input (with the full mask also of the result) and
+`patch_m2.exe` checks SHA1 of the input and of the result and
 changes nothing if anything does not match. It works only with the original file: on an
 already modified `avrasm2.exe` it prints the same message.
 To undo: delete `avrasm2.exe` and rename `r_avrasm2.exe` back to `avrasm2.exe`.
-
-### Mask
-
-An argument can set which changes to apply: a string of `0` and `1`, the rightmost
-character is M0, the next one M1 and so on up to M15. Without an argument all M are
-applied. Missing characters on the left count as zeros: `patch_m2 1110` applies only
-M1, M2 and M3. The mask helps to find the cause of an error in 2.2.8m2 by switching
-changes off.
-
-Some changes work only together with others: M5 requires M2, M6 requires M5, M11 requires M12, M12
-requires M2 and M10. If a condition is not met, the patcher changes nothing and prints,
-for example, `patch_m2: M6 requires M5`. The `.m1` section and LIB are added
-automatically when an enabled M needs them. The applied mask is printed in the last
-line of the patcher and at the end of the avrasm title string (if M0 is enabled).
 
 ## Files
 
