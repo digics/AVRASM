@@ -1,5 +1,8 @@
 # AVRASM 2.2.8m2
 
+- **Stable:** 2.2.8m2 - [release v2.2.8m2](https://github.com/digics/AVRASM/releases/tag/v2.2.8m2), files in this folder
+- **Experimental:** 2.2.8m3 - [pre-release v2.2.8m3-build30](https://github.com/digics/AVRASM/releases/tag/v2.2.8m3-build30), files in [`m3/`](m3/)
+
 Modified Atmel / Microchip AVR Assembler **2.2.8** (`avrasm2.exe`, build 80).
 Sources assemble as before; the changes only remove limits and messages.
 
