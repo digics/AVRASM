@@ -1,4 +1,7 @@
-# AVRASM 2.2.8m3
+# AVRASM 2.2.8m2
+
+- **2.2.8m2** - [release AVRASM_2.2.8m2](https://github.com/digics/AVRASM/releases/tag/AVRASM_2.2.8m2), files in this folder
+- **Current version:** 2.2.8m3 - [repository root](../)
 
 Modified Atmel / Microchip AVR Assembler **2.2.8** (`avrasm2.exe`, build 80).
 Sources assemble as before; the changes only remove limits and messages.
@@ -20,14 +23,9 @@ Sources assemble as before; the changes only remove limits and messages.
 | M11 | `.error` stops the assembly; in the first pass nothing after an executed `.error` is parsed, so the lines after it give no errors |
 | M12 | `.exit` from anywhere (main file, include, macro) stops the assembly: `Exiting assembly` |
 | M13 | `.include`: limit **256** levels (was 16), circular include is an error with file, line and the include chain, `Including file` is printed once |
-| M14 | (fix) Several parameters joined in a macro call argument (`@0@1`): the original avrasm expands only the first one, 2.2.8m3 expands all of them; a parameter that is not passed becomes `?` with `warning: macro parameter @N not passed` |
+| M14 | (fix) Several parameters joined in a macro call argument (`@0@1`): the original avrasm expands only the first one, 2.2.8m2 expands all of them; a parameter that is not passed becomes `?` with `warning: macro parameter @N not passed` |
 | M15 | (fix) Any error stops the assembly right after its output (with the `called here` / `included from here` chains); the original goes on and stops only after 100 errors |
 | M16 | Empty macro parameters: an empty parameter may be the last and the only one (`aa`, `aa ,`, `ab 1,`); a parameter that is not passed is substituted as empty without a message |
-| M17 | Loop `.while` / `.endw` / `.continue` / `.break` inside macros; the condition works like `.if`; nesting; limit of passes set by `WHILE_LIMIT` (default 65536, 0 - no limit) |
-| M18 | Assignment without `.set` (name = expression): `n = 5`, `n=n+1` are assembled as `.set`; the name must be the first in the line; requires M8 |
-| M19 | Bytes 80-FF in macro arguments are passed byte for byte (fix: the original silently drops such an argument); requires M16 |
-| M20 | Function `str( ... )`: the text between the brackets as a string, `@n` replaced by the argument text; works wherever a string is allowed |
-| M21 | Switch-case statements: `.switch` / `.case value:` / `.default:` / `.break` / `.endsw` by the rules of C (fall-through without `.break`, `:` after `.case` and `.default` is required); works in a file, a macro and a loop; requires M17 |
 
 ```
 	.macro	can
@@ -49,15 +47,15 @@ Sources assemble as before; the changes only remove limits and messages.
 
 1. Find `avrasm2.exe` 2.2.8 build 80. It comes with Microchip Studio 7.0, usually in the
    installation folder under `toolchain\avr8\avrassembler`.
-2. Put `patch_m3.exe` into the folder where `avrasm2.exe` is.
-3. Run `patch_m3.exe` (double click). In `Program Files` run it as administrator.
-   Also possible: drop `avrasm2.exe` onto `patch_m3.exe`, or run
-   `patch_m3 <path to avrasm2.exe or its folder>`.
+2. Put `patch_m2.exe` into the folder where `avrasm2.exe` is.
+3. Run `patch_m2.exe` (double click). In `Program Files` run it as administrator.
+   Also possible: drop `avrasm2.exe` onto `patch_m2.exe`, or run
+   `patch_m2 <path to avrasm2.exe or its folder>`.
 
 If the original is right, the patcher prints:
 
 ```
-patch_m3: AVR Assembler 2.2.8 build 80 - OK
+patch_m2: AVR Assembler 2.2.8 build 80 - OK
 applying patches:
 
 	M0 applied
@@ -77,29 +75,24 @@ applying patches:
 	M14 applied
 	M15 applied
 	M16 applied
-	M17 applied
-	M18 applied
-	M19 applied
-	M20 applied
-	M21 applied
 
 original saved as r_avrasm2.exe
-AVR macro assembler 2.2.8m3 (by digi_cs Dec 15 2026) build 30 [1111111111111111111111]
+AVR macro assembler 2.2.8m2 (by digi_cs Dec 13 2026) build 13 [11111111111111111]
 
 press Enter
 ```
 
 The original is kept next to it as `r_avrasm2.exe`, the new assembler is written as
-`avrasm2.exe`, so everything that calls `avrasm2.exe` gets 2.2.8m3.
+`avrasm2.exe`, so everything that calls `avrasm2.exe` gets 2.2.8m2.
 
 If `avrasm2.exe` is not the original 2.2.8 build 80, the patcher prints the following and
 changes nothing:
 
 ```
-patch_m3: not AVR Assembler 2.2.8 build 80 (SHA1 <hash>), nothing changed
+patch_m2: not AVR Assembler 2.2.8 build 80 (SHA1 <hash>), nothing changed
 ```
 
-`patch_m3.exe` checks SHA1 of the input and of the result and
+`patch_m2.exe` checks SHA1 of the input and of the result and
 changes nothing if anything does not match. It works only with the original file: on an
 already modified `avrasm2.exe` it prints the same message.
 To undo: delete `avrasm2.exe` and rename `r_avrasm2.exe` back to `avrasm2.exe`.
@@ -108,11 +101,9 @@ To undo: delete `avrasm2.exe` and rename `r_avrasm2.exe` back to `avrasm2.exe`.
 
 | File | |
 |------|-|
-| `patch_m3.exe`, `patch_m3.c` | patcher and its source |
-| `MOD.asm` | sources of all `.m1` modules (NASM), one section per module (M0, M5 ... M21, LIB) |
+| `patch_m2.exe`, `patch_m2.c` | patcher and its source |
+| `AVRASM.asm` | test source with examples |
 | `AVRASM.pdf`, `AVRASM_ru.pdf` | description and the full list of changes |
-| `internal.pdf` | internals of avrasm 2.2.8 (in Russian): lexer states and rules, variables, directives, functions, patch layout |
-| `emu.py`, `emu.bat` | runs `avrasm2.exe` in an emulator (Python, `pip install unicorn pefile`) |
 
 ## License
 
